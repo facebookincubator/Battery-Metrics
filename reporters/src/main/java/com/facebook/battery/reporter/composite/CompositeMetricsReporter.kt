@@ -14,25 +14,22 @@ import com.facebook.battery.reporter.core.SystemMetricsReporter
 
 class CompositeMetricsReporter() : SystemMetricsReporter<CompositeMetrics> {
 
-  private val metricsReporterMap =
-      SimpleArrayMap<Class<out SystemMetrics<*>?>, SystemMetricsReporter<*>>()
+  private val metricsReporterMap = SimpleArrayMap<Class<out SystemMetrics<*>?>, ReporterEntry<*>>()
+
+  private class ReporterEntry<T : SystemMetrics<T>?>(
+      private val metricsClass: Class<T>,
+      val reporter: SystemMetricsReporter<T>,
+  ) {
+    fun reportTo(metrics: CompositeMetrics, event: SystemMetricsReporter.Event) {
+      reporter.reportTo(metrics.getMetric(metricsClass), event)
+    }
+  }
 
   override fun reportTo(metrics: CompositeMetrics, event: SystemMetricsReporter.Event) {
     for (i in 0..<metricsReporterMap.size()) {
       val metricsClass = metricsReporterMap.keyAt(i)
       if (metrics.isValid(metricsClass)) {
-        val systemMetrics = metrics.getMetric(metricsClass)
-        val reporter = metricsReporterMap[metricsClass]
-        @Suppress(
-            "UNCHECKED_CAST",
-            "UPPER_BOUND_VIOLATED_IN_TYPE_OPERATOR_OR_PARAMETER_BOUNDS_WARNING",
-        )
-        // Heterogeneous map keyed by Class; cast sound by addMetricsReporter contract (KTLC-358:
-        // star cannot satisfy F-bound; real fix is 2.4 migration)
-        (checkNotNull(reporter) as SystemMetricsReporter<SystemMetrics<*>>).reportTo(
-            systemMetrics,
-            event,
-        )
+        checkNotNull(metricsReporterMap[metricsClass]).reportTo(metrics, event)
       }
     }
   }
@@ -48,12 +45,15 @@ class CompositeMetricsReporter() : SystemMetricsReporter<CompositeMetrics> {
       metricsClass: Class<out T>,
       reporter: SystemMetricsReporter<out T>,
   ): CompositeMetricsReporter {
-    metricsReporterMap.put(metricsClass, reporter)
+    // Capture the Class/reporter pairing while T still satisfies the recursive metrics bound.
+    @Suppress("UNCHECKED_CAST")
+    val entry = ReporterEntry(metricsClass as Class<T>, reporter as SystemMetricsReporter<T>)
+    metricsReporterMap.put(metricsClass, entry)
     return this
   }
 
   @Suppress("UNCHECKED_CAST") // heterogeneous map read (input contract)
   fun <S : SystemMetrics<S>?, T : SystemMetricsReporter<S>?> getReporter(
       metricsClass: Class<S>,
-  ): T? = metricsReporterMap[metricsClass] as T
+  ): T? = metricsReporterMap[metricsClass]?.reporter as T
 }
