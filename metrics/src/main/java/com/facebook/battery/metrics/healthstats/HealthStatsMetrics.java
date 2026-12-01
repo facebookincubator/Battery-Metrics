@@ -15,7 +15,6 @@ import android.os.health.ProcessHealthStats;
 import android.os.health.ServiceHealthStats;
 import android.os.health.TimerStat;
 import android.os.health.UidHealthStats;
-import android.util.Log;
 import android.util.SparseArray;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -24,6 +23,7 @@ import androidx.collection.ArrayMap;
 import com.facebook.battery.metrics.core.SystemMetrics;
 import com.facebook.battery.metrics.core.SystemMetricsLogger;
 import com.facebook.battery.metrics.core.Utilities;
+import com.facebook.debug.log.BLog;
 import com.facebook.infer.annotation.Nullsafe;
 import java.lang.reflect.Field;
 import java.util.Map;
@@ -380,7 +380,7 @@ public class HealthStatsMetrics extends SystemMetrics<HealthStatsMetrics> {
       stringValue.append(toJSONObject().toString(2));
     } catch (JSONException je) {
       stringValue.append("<error>");
-      Log.e(TAG, "Unable to convert to string", je);
+      BLog.e(TAG, "Unable to convert to string", je);
     }
     stringValue.append("\n}");
     return stringValue.toString();
