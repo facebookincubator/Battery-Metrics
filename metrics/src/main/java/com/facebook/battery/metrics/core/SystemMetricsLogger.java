@@ -7,8 +7,8 @@
 
 package com.facebook.battery.metrics.core;
 
-import android.util.Log;
 import androidx.annotation.Nullable;
+import com.facebook.debug.log.BLog;
 import com.facebook.infer.annotation.Nullsafe;
 import com.facebook.infer.annotation.ThreadSafe;
 import java.util.concurrent.atomic.AtomicReference;
@@ -49,7 +49,7 @@ public final class SystemMetricsLogger {
       delegate.wtf(tag, message, cause);
     } else {
       // This is explicitly `Log.e` to avoid possibly crashing the app.
-      Log.e(tag, message, cause);
+      BLog.e(tag, message, cause);
     }
   }
 }
