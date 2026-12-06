@@ -7,7 +7,7 @@
 
 package com.facebook.battery.metrics.devicebattery;
 
-import static com.facebook.battery.metrics.core.Utilities.*;
+import static com.facebook.battery.metrics.core.Utilities.checkNotNull;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
