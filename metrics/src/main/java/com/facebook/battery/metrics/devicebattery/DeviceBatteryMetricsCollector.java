@@ -73,30 +73,32 @@ public class DeviceBatteryMetricsCollector extends SystemMetricsCollector<Device
           public void onReceive(Context context, Intent intent) {
             long now = SystemClock.elapsedRealtime();
             synchronized (DeviceBatteryMetricsCollector.this) {
-              // NULLSAFE_FIXME[Nullable Dereference]
-              switch (intent.getAction()) {
-                case Intent.ACTION_POWER_CONNECTED:
-                  if (!mIsCurrentlyCharging) {
-                    mBatteryRealtimeMs += (now - mLastUpdateMs);
-                  } else {
-                    // This should not happen
-                    mChargingRealtimeMs += (now - mLastUpdateMs);
-                    logIncorrectSequence("CONNECTED", now);
-                  }
-                  mIsCurrentlyCharging = true;
-                  break;
+              String action = intent == null ? null : intent.getAction();
+              if (action != null) {
+                switch (action) {
+                  case Intent.ACTION_POWER_CONNECTED:
+                    if (!mIsCurrentlyCharging) {
+                      mBatteryRealtimeMs += (now - mLastUpdateMs);
+                    } else {
+                      // This should not happen
+                      mChargingRealtimeMs += (now - mLastUpdateMs);
+                      logIncorrectSequence("CONNECTED", now);
+                    }
+                    mIsCurrentlyCharging = true;
+                    break;
 
-                case Intent.ACTION_POWER_DISCONNECTED:
-                  if (mIsCurrentlyCharging) {
-                    mChargingRealtimeMs += (now - mLastUpdateMs);
-                  } else {
-                    // This should not happen
-                    mBatteryRealtimeMs += (now - mLastUpdateMs);
-                    logIncorrectSequence("DISCONNECTED", now);
-                  }
-                  mIsCurrentlyCharging = false;
-                  break;
-                default:
+                  case Intent.ACTION_POWER_DISCONNECTED:
+                    if (mIsCurrentlyCharging) {
+                      mChargingRealtimeMs += (now - mLastUpdateMs);
+                    } else {
+                      // This should not happen
+                      mBatteryRealtimeMs += (now - mLastUpdateMs);
+                      logIncorrectSequence("DISCONNECTED", now);
+                    }
+                    mIsCurrentlyCharging = false;
+                    break;
+                  default:
+                }
               }
               mLastUpdateMs = now;
             }
