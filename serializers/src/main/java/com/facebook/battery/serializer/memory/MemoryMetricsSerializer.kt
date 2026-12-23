@@ -13,7 +13,7 @@ import java.io.DataInput
 import java.io.DataOutput
 import java.io.IOException
 
-class MemoryMetricsSerializer : SystemMetricsSerializer<MemoryMetrics?>() {
+class MemoryMetricsSerializer : SystemMetricsSerializer<MemoryMetrics>() {
 
   override fun getTag(): Long = serialVersionUID
 

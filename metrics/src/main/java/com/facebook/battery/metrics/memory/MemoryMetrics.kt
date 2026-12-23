@@ -10,7 +10,7 @@ package com.facebook.battery.metrics.memory
 import com.facebook.battery.metrics.core.SystemMetrics
 import kotlin.jvm.JvmField
 
-class MemoryMetrics : SystemMetrics<MemoryMetrics?>() {
+class MemoryMetrics : SystemMetrics<MemoryMetrics>() {
 
   // Memory metrics takes snapshot of current state of memory, since the memory is not
   // monotonically increasing the sequence number to track the freshness. The sum()/diff()

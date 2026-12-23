@@ -19,7 +19,7 @@ import com.facebook.infer.annotation.ThreadSafe
 import java.util.concurrent.atomic.AtomicLong
 
 @ThreadSafe
-open class MemoryMetricsCollector constructor() : SystemMetricsCollector<MemoryMetrics?>() {
+open class MemoryMetricsCollector constructor() : SystemMetricsCollector<MemoryMetrics>() {
 
   private val procFileReader = ThreadLocal<ProcFileReader>()
   private val counter = AtomicLong()
