@@ -13,9 +13,10 @@ import java.io.DataInput
 import java.io.DataOutput
 import java.io.IOException
 
-class WakeLockMetricsSerializer : SystemMetricsSerializer<WakeLockMetrics?>() {
+class WakeLockMetricsSerializer : SystemMetricsSerializer<WakeLockMetrics>() {
 
-  override fun getTag(): Long = serialVersionUID
+  override val tag: Long
+    get() = serialVersionUID
 
   @Throws(IOException::class)
   override fun serializeContents(metrics: WakeLockMetrics, output: DataOutput) {

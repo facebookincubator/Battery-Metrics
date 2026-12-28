@@ -15,7 +15,8 @@ import java.io.IOException
 
 class DeviceBatteryMetricsSerializer : SystemMetricsSerializer<DeviceBatteryMetrics>() {
 
-  override fun getTag(): Long = serialVersionUID
+  override val tag: Long
+    get() = serialVersionUID
 
   @Throws(IOException::class)
   override fun serializeContents(metrics: DeviceBatteryMetrics, output: DataOutput) {

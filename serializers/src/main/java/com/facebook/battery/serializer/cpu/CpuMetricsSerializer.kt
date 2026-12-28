@@ -15,7 +15,8 @@ import java.io.IOException
 
 class CpuMetricsSerializer constructor() : SystemMetricsSerializer<CpuMetrics>() {
 
-  override fun getTag(): Long = serialVersionUID
+  override val tag: Long
+    get() = serialVersionUID
 
   @Throws(IOException::class)
   override fun serializeContents(metrics: CpuMetrics, output: DataOutput) {

@@ -15,7 +15,8 @@ import java.io.IOException
 
 class TimeMetricsSerializer : SystemMetricsSerializer<TimeMetrics>() {
 
-  override fun getTag(): Long = serialVersionUID
+  override val tag: Long
+    get() = serialVersionUID
 
   @Throws(IOException::class)
   override fun serializeContents(metrics: TimeMetrics, output: DataOutput) {
