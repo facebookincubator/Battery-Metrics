@@ -16,7 +16,7 @@ import com.facebook.infer.annotation.ThreadSafe
 import java.nio.CharBuffer
 
 @ThreadSafe
-open class DiskMetricsCollector : SystemMetricsCollector<DiskMetrics?>() {
+open class DiskMetricsCollector : SystemMetricsCollector<DiskMetrics>() {
 
   private val procIoFileReader = ThreadLocal<ProcFileReader>()
 

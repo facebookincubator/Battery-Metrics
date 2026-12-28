@@ -26,7 +26,7 @@ import com.facebook.infer.annotation.ThreadSafe
  * the [ScanCallback] or [PendingIntent] object being passed to [BluetoothLeScanner#startScan].
  */
 @ThreadSafe
-class BluetoothMetricsCollector : SystemMetricsCollector<BluetoothMetrics?>() {
+class BluetoothMetricsCollector : SystemMetricsCollector<BluetoothMetrics>() {
 
   private class ScanMetrics {
     var startTime: Long = 0

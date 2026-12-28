@@ -9,7 +9,7 @@ package com.facebook.battery.metrics.bluetooth
 
 import com.facebook.battery.metrics.core.SystemMetrics
 
-class BluetoothMetrics : SystemMetrics<BluetoothMetrics?>() {
+class BluetoothMetrics : SystemMetrics<BluetoothMetrics>() {
 
   @JvmField var bleScanCount: Int = 0
 

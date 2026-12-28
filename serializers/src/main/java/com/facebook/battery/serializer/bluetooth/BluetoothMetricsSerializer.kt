@@ -13,7 +13,7 @@ import java.io.DataInput
 import java.io.DataOutput
 import java.io.IOException
 
-class BluetoothMetricsSerializer : SystemMetricsSerializer<BluetoothMetrics?>() {
+class BluetoothMetricsSerializer : SystemMetricsSerializer<BluetoothMetrics>() {
 
   override fun getTag(): Long = serialVersionUID
 

@@ -9,7 +9,7 @@ package com.facebook.battery.metrics.disk
 
 import com.facebook.battery.metrics.core.SystemMetrics
 
-class DiskMetrics : SystemMetrics<DiskMetrics?>() {
+class DiskMetrics : SystemMetrics<DiskMetrics>() {
 
   @JvmField var rcharBytes: Long = 0
 
