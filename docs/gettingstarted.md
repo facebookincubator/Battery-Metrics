@@ -38,9 +38,10 @@ The snapshots represent the values of all metrics at a given point of time -- th
   mMetricsCollector.getSnapshot(second);
 ```
 
-and then logging the difference
+and then logging the difference. `second.diff(first, output)` writes `second - first` into `output`; `CompositeMetrics` needs that output object and throws without one:
 ```java
-  Log.d("BatteryMetrics", first.diff(second).toString())
+  CompositeMetrics diff = second.diff(first, mMetricsCollector.createMetrics());
+  Log.d("BatteryMetrics", diff.toString());
 ```
 
 
@@ -51,7 +52,9 @@ Instead of maintaining our own copies of metrics objects, this can all be simpli
 
   // When the app is backgrounded
   CompositeMetrics metrics = mStatefulCollector.getLatestDiffAndReset();
-  Log.d("BatteryMetrics", metrics.toString());
+  if (metrics != null) { // null once a snapshot has failed
+    Log.d("BatteryMetrics", metrics.toString());
+  }
 ```
 
 
